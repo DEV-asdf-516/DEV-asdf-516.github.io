@@ -444,7 +444,7 @@
 
     .trait-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
@@ -549,16 +549,81 @@
       }
     }
 
+    /* ── PROJECTS ── */
+    .projects-section {
+      margin-bottom: 40px;
+      animation: fadeUp 0.8s 0.35s ease both;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .project-card:hover {
+      border-color: rgba(78, 240, 192, 0.3);
+      box-shadow: 0 0 20px rgba(78, 240, 192, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .project-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--accent1);
+      font-weight: 700;
+    }
+
+    .project-desc {
+      font-size: 11px;
+      color: var(--text);
+      line-height: 1.7;
+      opacity: 0.8;
+      flex: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .project-lang {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .project-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+    }
+
     @media(max-width:560px) {
       .radar-wrap {
         grid-template-columns: 1fr;
       }
 
-      .trait-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .header {
+.header {
         flex-direction: column;
         gap: 20px;
       }
@@ -624,6 +689,12 @@
       </div>
     </div>
 
+    <!-- PROJECTS -->
+    <div class="projects-section">
+      <div class="sec-label">Personal Projects</div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+
     <!-- PERSONALITY -->
     <div class="personality-section">
       <div class="sec-label">Character Traits</div>
@@ -638,7 +709,12 @@
       {
         name: 'Server', pct: 90, color: '#ffd166',
         tags: [
-          'Spring Boot', 'JPA', 'MyBatis', 'QueryDSL', 'JDBC',
+          'Spring Boot', 
+          'JPA', 
+          'MyBatis', 
+          'QueryDSL', 
+          'JDBC',
+          'jOOQ',
           'Fast API'
         ]
       },
@@ -648,7 +724,7 @@
       },
       {
         name: 'Client', pct: 65, color: '#6b9bff',
-        tags: ['Flutter', 'tkinter(Python GUI)']
+        tags: ['Flutter', 'tkinter(Python GUI)', 'Electron']
       },
       {
         name: 'Infrastructure', pct: 55, color: '#4ef0c0',
@@ -789,7 +865,13 @@
 
     // ── TIMELINE ──
     const events = [
-      { date: '2025.10-now', title: '빅웨이브로보틱스(주)', desc: ['마로솔 플랫폼 백엔드 개발 및 운영', '마로솔 내부 운영 대시보드 구축'], color: '#4ef0c0' },
+      { date: '2025.10-now', title: '빅웨이브로보틱스(주)', desc: [
+        '빅웨이브로보틱스 US 사이트 백엔드 개발 및 운영',
+        '마로솔 내부 운영 대시보드 구축',
+        '마로솔 플랫폼 백엔드 개발 및 운영', 
+      ], 
+        color: '#4ef0c0' 
+      },
       {
         date: '2022.11-2025.10', title: '오큐브(주)', desc: [
           '이카플러그 전기차 급속 충전기 GUI 2종 개발',
@@ -810,11 +892,50 @@
       </div>`;
     });
 
+    // ── PROJECTS ──
+    const projects = [
+      {
+        name: 'Pokemon Pet',
+        desc: '화면을 돌아다니는 AI 포켓몬 펫 앱',
+        lang: 'TypeScript', langColor: '#6b9bff',
+        tags: ['Electron', 'LLM', 'AI'],
+        url: 'https://github.com/DEV-asdf-516/Pokemon-pets'
+      },
+      {
+        name: '잡코리아 2025 AI Challenge Back-End 개발 과제',
+        desc: '[특별상 수상] 극한의 가성비 추구로 그럴싸한 커리어 코치 챗봇 API 만들기',
+        lang: 'Java', langColor: '#ff6b6b',
+        tags: ['Spring Boot', 'Ollama', 'SSE'],
+        url: 'https://github.com/DEV-asdf-516/AI-Challenge-Career-Coach-API'
+      },
+      {
+        name: '두근두근 하룻치 생일 대작전!',
+        desc: "Ren'Py 비주얼 노벨 게임 외주 개발",
+        lang: 'Python', langColor: '#c084fc',
+        tags: ['RenPy', 'Game', 'Visual Novel'],
+        url: 'https://github.com/DEV-asdf-516/game-happy-birth-day-haruchi'
+      },
+    ];
+
+    const pg = document.getElementById('projectsGrid');
+    projects.forEach(p => {
+      pg.innerHTML += `
+        <a class="project-card" href="${p.url}" target="_blank" rel="noopener">
+          <div class="project-name">${p.name}</div>
+          <div class="project-desc">${p.desc}</div>
+          <div class="project-footer">
+            <span class="project-lang" style="background:${p.langColor}18;border:1px solid ${p.langColor}40;color:${p.langColor}">${p.lang}</span>
+            ${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
+          </div>
+        </a>`;
+    });
+
     // ── TRAITS ──
     const traits = [
       { icon: '🔧', name: '실용주의자', desc: '이론보다 동작하는 코드 선호' },
       { icon: '🦥', name: '생산적 게으름', desc: '반복 작업은 자동화' },
       { icon: '🔄', name: '점진적 개선', desc: '동작 먼저, 이후 지속적 개선' },
+      { icon: '🚀', name: '빠른 실행력', desc: '일단 해봄' },
     ];
 
     const tg = document.getElementById('traitGrid');
