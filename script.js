@@ -5,6 +5,7 @@ const LANG_COLORS = {
   TypeScript: '#6b9bff',
   JavaScript: '#ffd166',
   Dart: '#4ef0c0',
+  Shell: '#89e051',
 };
 
 // ── SKILLS DATA ──
@@ -18,29 +19,41 @@ const skills = [
       'QueryDSL',
       'JDBC',
       'jOOQ',
-      'Fast API'
+      'FastAPI'
     ]
   },
   {
     name: 'DB', pct: 82, color: '#fb923c',
-    tags: ['MySQL', 'MariaDB', 'Aurora RDS', 'SQLite', 'Redis', 'Mongo DB']
+    tags: ['MySQL', 'MariaDB', 'Aurora RDS', 'SQLite', 'Redis', 'MongoDB']
   },
   {
-    name: 'Client', pct: 65, color: '#6b9bff',
-    tags: ['Flutter', 'tkinter(Python GUI)', 'Electron']
+    name: 'LLM/Agent Automation', pct: 81, color: '#faf031ff',
+    tags: [
+      'Claude Code',
+      'Codex',
+      'Ollama',
+      'Spring AI',
+      'LLM API',
+      'Prompt Engineering'
+    ]
   },
   {
-    name: 'Infrastructure', pct: 58, color: '#4ef0c0',
-    tags: ['AWS EC2', 'AWS Lambda', 'AWS CloudFront', 'AWS S3', 'AWS ECR', 'AWS GuardDuty', 'Algolia']
+    name: 'Infrastructure', pct: 70, color: '#4ef0c0',
+    tags: [
+      'AWS EC2', 'AWS Lambda', 'AWS CloudFront',
+      'AWS S3', 'AWS ECR', 'AWS GuardDuty',
+      'AWS SQS','Prometheus', 'Grafana', 
+      'Algolia', 'Meilisearch'
+    ]
   },
   {
-    name: 'DevOps', pct: 50, color: '#ff6b6b',
-    tags: ['Docker', 'GitLab CI/CD', 'Github Action', 'AWS CodeDeploy']
+    name: 'DevOps', pct: 66, color: '#ff6b6b',
+    tags: ['Docker', 'Docker Compose', 'GitLab CI/CD', 'Github Actions', 'AWS CodeDeploy']
   },
   {
-    name: 'Game', pct: 40, color: '#c084fc',
-    tags: ['RenPy']
-  }
+    name: 'Client', pct: 61, color: '#6b9bff',
+    tags: ['Flutter', 'tkinter(Python GUI)', 'Electron','Chrome Extension']
+  },
 ];
 
 const grid = document.getElementById('skillGrid');
@@ -65,8 +78,8 @@ setTimeout(() => {
 // ── RADAR ──
 const dims = [
   { label: 'Learning Agility', val: 92, color: '#ff6b6b' },
-  { label: 'System Design', val: 66, color: '#ffd166' },
-  { label: 'Automation', val: 75, color: '#c084fc' },
+  { label: 'System Design', val: 76, color: '#ffd166' },
+  { label: 'Automation', val: 88, color: '#c084fc' },
   { label: 'Problem Solving', val: 90, color: '#6b9bff' },
   { label: 'Communication', val: 47, color: '#4ef0c0' },
   { label: 'Team Work', val: 71, color: '#fb923c' },
@@ -171,7 +184,7 @@ const events = [
   {
     date: '2025.10-now', title: '빅웨이브로보틱스(주)', desc: [
       '빅웨이브로보틱스 US 사이트 백엔드 개발 및 운영',
-      '마로솔 내부 운영 대시보드 구축',
+      '내부망 전용 서버 모니터링 대시보드 구축',
       '마로솔 플랫폼 백엔드 개발 및 운영',
     ],
     color: '#4ef0c0'
@@ -182,7 +195,7 @@ const events = [
       '2025 제조데이터 표준화 사업 참여 - 참조모델 지원 도구 GUI 2종 개발',
       'StageFive 청구수납 BackOffice 백엔드 개발',
       '자사 금융 데이터 솔루션 개발',
-    ], color: '#4ef0c0'
+    ], color: '#d3d3d3ff'
   },
 ];
 
@@ -199,18 +212,18 @@ events.forEach(e => {
 // ── PROJECTS ──
 const projects = [
   {
+    name: 'feature-skill',
+    desc: '설계·구현 문서가 검증자와 합의될 때까지 구현을 시작하지 않는 Claude Code 다중 에이전트 합의 파이프라인 스킬',
+    lang: 'Shell', langColor: LANG_COLORS.Shell,
+    tags: ['Claude Code', 'Codex', 'AI Agent'],
+    url: 'https://github.com/DEV-asdf-516/feature-skill'
+  },
+  {
     name: 'Pin ball chat',
     desc: 'Zeta에서 영감을 받아 처음부터 만들어보는 1인용 캐릭터 챗봇 시스템',
     lang: 'Python', langColor: LANG_COLORS.Python,
     tags: ['FastAPI', 'JavaScript', 'LLM'],
     url: 'https://github.com/DEV-asdf-516/Pin-ball-chat'
-  },
-  {
-    name: 'Pokemon Pet',
-    desc: '화면을 돌아다니는 AI 포켓몬 펫 앱',
-    lang: 'TypeScript', langColor: LANG_COLORS.TypeScript,
-    tags: ['Electron', 'LLM', 'AI'],
-    url: 'https://github.com/DEV-asdf-516/Pokemon-pets'
   },
   {
     name: '잡코리아 2025 AI Challenge Back-End 개발 과제',
